@@ -3,13 +3,18 @@ import { UserCircle, Sparkles, TrendingUp, BookOpen, Castle, Menu, X } from 'luc
 import { motion, AnimatePresence } from 'motion/react';
 
 const navItems = [
-  { icon: <Sparkles size={22} />, label: 'Presence', active: false },
-  { icon: <TrendingUp size={22} />, label: 'Insights', active: false },
-  { icon: <BookOpen size={22} />, label: 'Reflect', active: true },
-  { icon: <Castle size={22} />, label: 'Sanctuary', active: false },
+  { icon: <BookOpen size={22} />, label: 'آزمایشگاه نیت', id: 'lab' },
+  { icon: <TrendingUp size={22} />, label: 'بینش تاریخی', id: 'insights' },
+  { icon: <Sparkles size={22} />, label: 'حضور', id: 'presence' },
+  { icon: <Castle size={22} />, label: 'خلوت‌گاه', id: 'sanctuary' },
 ];
 
-export function Header() {
+interface HeaderProps {
+  currentView: string;
+  setView: (view: string) => void;
+}
+
+export function Header({ currentView, setView }: HeaderProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -53,22 +58,26 @@ export function Header() {
               className="fixed inset-y-0 right-0 w-72 bg-surface shadow-2xl z-[58] flex flex-col pt-20 px-4 border-l border-outline-variant/10"
             >
               <div className="flex flex-col gap-2">
-                <p className="text-[10px] uppercase font-bold text-primary/40 tracking-widest mb-4 mr-4">منوی اصلی</p>
+                <p className="text-[10px] uppercase font-bold text-primary/40 tracking-widest mb-4 mr-4 text-right">منوی اصلی</p>
                 {navItems.map((item, idx) => (
                   <button
                     key={idx}
-                    className={`flex items-center gap-4 w-full px-5 py-4 transition-all rounded-2xl ${
-                      item.active 
+                    onClick={() => {
+                      setView(item.id);
+                      setIsOpen(false);
+                    }}
+                    className={`flex items-center justify-end gap-4 w-full px-5 py-4 transition-all rounded-2xl ${
+                      currentView === item.id 
                         ? 'bg-primary/10 text-primary font-bold shadow-xs' 
                         : 'text-primary/60 hover:bg-primary/5 hover:text-primary'
                     }`}
                   >
-                    <div className={item.active ? 'text-primary' : 'text-primary/40'}>
-                      {item.icon}
-                    </div>
                     <span className="font-body text-sm tracking-wide">
                       {item.label}
                     </span>
+                    <div className={currentView === item.id ? 'text-primary' : 'text-primary/40'}>
+                      {item.icon}
+                    </div>
                   </button>
                 ))}
               </div>
